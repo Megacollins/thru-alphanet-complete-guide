@@ -32,6 +32,14 @@ When it finishes, a Ubuntu window opens and asks you to create a Unix user.
 
 You're in the right place when your prompt looks like `you@MACHINE:~$`. **Everything from here on runs in the Ubuntu terminal, not PowerShell.**
 
+> **⚠️ Gotcha #2: coming back later.** If you close the terminal and return, do **not** run `wsl --install` again (you'll get `ERROR_ALREADY_EXISTS`), and don't type `sudo apt ...` into PowerShell (you'll get `The token '&&' is not a valid statement separator` or `sudo: command not found`). Just open PowerShell and run:
+>
+> ```powershell
+> wsl
+> ```
+>
+> The prompt changes to `you@MACHINE:~$` — now you're back in Ubuntu, where all the Linux commands work.
+
 Mac/Linux users: skip straight to Part 1 in your normal terminal.
 
 ---
@@ -88,7 +96,7 @@ And check your balance:
 thru --json getbalance default
 ```
 
-> **⚠️ Gotcha #2:** the original guide shows `getbalance "YOUR_PUBLIC_KEY"` — if you paste that literally you'll get `Invalid input 'YOUR_PUBLIC_KEY': not a valid public key`. The fix is easy: the command accepts the key **name** too, so just use `default` as shown above.
+> **⚠️ Gotcha #3:** the original guide shows `getbalance "YOUR_PUBLIC_KEY"` — if you paste that literally you'll get `Invalid input 'YOUR_PUBLIC_KEY': not a valid public key`. The fix is easy: the command accepts the key **name** too, so just use `default` as shown above.
 
 You now have a funded on-chain account. If that's all you wanted, you can stop here — Parts 4–6 are the fun stuff.
 
@@ -243,7 +251,7 @@ WINUSER=$(cmd.exe /c echo %USERNAME% 2>/dev/null | tr -d '\r')
 
 (Mac/Linux: change the output path to `~/thru-alphanet-backup.txt`.)
 
-> **⚠️ Gotcha #3:** don't write this file to your Desktop or Documents. On many Windows machines those folders are redirected into OneDrive — the path `/mnt/c/Users/<you>/Desktop` may not even exist (you'll get `No such file or directory`), and if it does, you'd be syncing a private key to the cloud. The user folder root used above is local and always exists.
+> **⚠️ Gotcha #4:** don't write this file to your Desktop or Documents. On many Windows machines those folders are redirected into OneDrive — the path `/mnt/c/Users/<you>/Desktop` may not even exist (you'll get `No such file or directory`), and if it does, you'd be syncing a private key to the cloud. The user folder root used above is local and always exists.
 
 ---
 
@@ -252,6 +260,8 @@ WINUSER=$(cmd.exe /c echo %USERNAME% 2>/dev/null | tr -d '\r')
 | Symptom | Fix |
 |---|---|
 | Password prompt in WSL shows nothing while typing | Normal. Keep typing, press Enter. |
+| `The token '&&' is not a valid statement separator` / `sudo: command not found` | You're in PowerShell, not Ubuntu. Run `wsl` first, then retry the command inside Ubuntu. |
+| `wsl --install` says `ERROR_ALREADY_EXISTS` | WSL is already installed. Just run `wsl` to enter it. |
 | `Invalid input 'YOUR_PUBLIC_KEY': not a valid public key` | You pasted the placeholder. Use `default` (the key name) or your real `ta...` key. |
 | `make -j` fails with missing libraries | `sudo apt install -y libc6 libstdc++6 zlib1g libgcc-s1` |
 | Upload fails with insufficient balance | `thru --json faucet withdraw default 10000` and retry. |
