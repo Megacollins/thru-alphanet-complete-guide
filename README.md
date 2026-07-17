@@ -141,6 +141,8 @@ First set your public key (from Part 3 — or run `thru --json keys list` to see
 YOUR_PUBKEY="PASTE_YOUR_ta..._KEY_HERE"
 ```
 
+> **⚠️ Don't run that line as-is** — replace everything between the quotes with your actual `ta...` address from Part 3 first. If you forget, the next command fails with `Address must be ta... address (46 chars) ... got 25 characters` and `MINT` ends up `null`. Confirm before continuing: `echo $YOUR_PUBKEY` should print your real address.
+
 **1. Create the mint** (the token itself — swap `CAT` for your own ticker):
 
 ```bash
@@ -264,6 +266,7 @@ WINUSER=$(cmd.exe /c echo %USERNAME% 2>/dev/null | tr -d '\r')
 | `wsl --install` says `ERROR_ALREADY_EXISTS` | WSL is already installed. Just run `wsl` to enter it. |
 | `Invalid input 'YOUR_PUBLIC_KEY': not a valid public key` | You pasted the placeholder. Use `default` (the key name) or your real `ta...` key. |
 | `make -j` fails with missing libraries | `sudo apt install -y libc6 libstdc++6 zlib1g libgcc-s1` |
+| `Address must be ta... address (46 chars) ... got 25 characters` / `MINT=null` | You left the `PASTE_YOUR_ta..._KEY_HERE` placeholder in `YOUR_PUBKEY`. Set it to your real `ta...` address and re-run from the `initialize-mint` step. |
 | Upload fails with insufficient balance | `thru --json faucet withdraw default 10000` and retry. |
 | Upload says `Total Transactions: 0` | Not an error — it resumed a previous upload and finalized it. |
 | Variables like `$MINT` are empty | You opened a new terminal. Re-extract them: `MINT=$(jq -r '.token_initialize_mint.mint_account' /tmp/mint.json)` — or re-run the step if `/tmp` was cleared by a reboot. |
